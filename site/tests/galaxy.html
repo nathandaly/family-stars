@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<title>Checking the memory stars</title>
+<style>
+  body { margin: 0; background: #171028; color: white; font: 15px system-ui }
+  iframe { border: 0; vertical-align: top }
+  pre { margin: 1rem; white-space: pre-wrap; }
+</style>
+<iframe title="Desktop" width="1440" height="900" src="../index.html"></iframe>
+<iframe title="Phone" width="390" height="844" src="../index.html"></iframe>
+<pre>Checking the sample timeline…</pre>
+<script>
+const report = document.querySelector("pre");
+let passed = 0;
+const failures = [];
+const settle = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+async function exercise(frame) {
+  const doc = frame.contentDocument;
+  const win = frame.contentWindow;
+  const $ = selector => doc.querySelector(selector);
+  const all = selector => [...doc.querySelectorAll(selector)];
+  const dialog = $("#galaxy");
+  const test = (ok, label) => {
+    if (ok) passed++;
+    else failures.push(frame.title + " · " + label);
+  };
+  const key = name => dialog.dispatchEvent(new KeyboardEvent("keydown", {key:name, bubbles:true}));
+  const count = () => all(".filmStar").length;
+
+  test(all(".memory").length === 27 && all(".memory:not([hidden])").length === 9, "27 clips, 9 timeline stops");
+  $("#timeline .next").click();
+  test($('[data-side="0"]').dataset.id === "autumn", "skip the other 9 films");
+  $("#timeline .previous").click();
+  $('[data-side="0"] .explore').click();
+  await settle();
+  test(dialog.open && count() === 10 && all("#days button").length === 4, "three summer days");
+  const title = () => $("#starPreview .title").textContent;
+  const initial = title();
+  $(".filmStar").dispatchEvent(new PointerEvent("pointerenter", {pointerType:"mouse"}));
+  test(title() !== initial && title() === "Through the dunes", "hover preview");
+  test(!$("video").hasAttribute("src"), "preview leaves movie unloaded");
+  all(".filmStar")[1].dispatchEvent(new PointerEvent("click", {pointerType:"touch", bubbles:true}));
+  test(title() === "Look what I found" && !$("#player").open, "first tap previews");
+  all(".filmStar")[1].dispatchEvent(new PointerEvent("click", {pointerType:"touch", bubbles:true}));
+  test($("#player").open && $("video").src.endsWith("bay02.mp4"), "second tap opens the right video");
+  $("#player .close").click();
+  await settle();
+  test(dialog.open && title() === "Look what I found", "return from player");
+  all("#days button")[2].click();
+  test(count() === 4, "one day of four");
+  key("End");
+  test(title() === "A day by the sea" && doc.activeElement === all(".filmStar").at(-1), "keyboard navigation");
+  $(".back").click();
+  await settle();
+  test(!dialog.open && $('[data-side="0"]').dataset.id === "bay02", "remember last playback");
+  $('.year[data-year="2022"]').click();
+  test(dialog.open && count() === 10, "open Christmas on timeline");
+  all("#days button")[2].click();
+  test(count() === 9 && $("#starPreview time").dateTime === "2022-12-25", "Christmas Day");
+  $(".back").click();
+  await settle();
+  $('[data-person="person-2"]').click();
+  $('[data-side="0"] .explore').click();
+  test(count() === 9, "respect person filter");
+  $(".back").click();
+  await settle();
+  $('[data-person="all"]').click();
+  $("#grid").click();
+  test(all(".memory:not([hidden])").length === 27, "grid preserves every film");
+  $("#grid").click();
+
+  // A much larger single day. Reuse a poster, never fetch 240 videos.
+  const busy = Array.from({length:240}, (_,i) => {
+    const card = $('[data-id="x01"]').cloneNode(true);
+    card.dataset.id = "test-" + i;
+    card.querySelector(".title").textContent = "Test " + i;
+    return card;
+  });
+  const testView = win.createGalaxy(dialog, () => {});
+  testView.open(busy, busy[0]);
+  await settle();
+  test($("#days").hidden, "single day hides date tabs");
+  test(!$("#starPages").hidden && count() < busy.length, "dense event has pages");
+  let total = 0;
+  let spaced = true;
+  let accessible = true;
+  do {
+    const stars = all(".filmStar");
+    const bounds = stars.map(star => star.getBoundingClientRect());
+    for (const [i, a] of bounds.entries()) {
+      if (a.left < 0 || a.right > win.innerWidth || a.top < 0 || a.bottom > win.innerHeight) spaced = false;
+      for (const b of bounds.slice(i + 1)) {
+        if (Math.abs(a.x - b.x) < 45 && Math.abs(a.y - b.y) < 45) spaced = false;
+      }
+      stars[i].dispatchEvent(new PointerEvent("pointerenter", {pointerType:"mouse"}));
+      if (title() !== "Test " + total) accessible = false;
+      total++;
+    }
+    if ($("#starPages button:last-child").disabled) break;
+    $("#starPages button:last-child").click();
+  } while (total < 240);
+  test(spaced, "non-overlapping hit targets");
+  test(total === 240 && accessible, "preview all 240 films in order");
+  $(".back").click();
+  await settle();
+  $('[data-year="2023"].year').click();
+  $("#timeline .next").click();
+  $('[data-side="0"] .explore').click();
+}
+window.onload = async () => {
+  for (const frame of document.querySelectorAll("iframe")) {
+    try { await exercise(frame); } catch (e) { failures.push(frame.title + ": " + e.stack); }
+  }
+  document.title = passed + " checks passed, " + failures.length + " failed";
+  report.textContent = document.title + "\n" + failures.join("\n");
+};
+</script>
+</html>

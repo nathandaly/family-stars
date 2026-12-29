@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<title>Checking the family editor</title>
+<style>
+  body { margin:0; background:#191325; color:white; font:15px system-ui }
+  iframe { border:none; vertical-align:top }
+  pre { margin:1em; white-space:pre-wrap }
+</style>
+<iframe width="1440" height="900" title="Desktop"></iframe>
+<iframe width="390" height="844" title="Phone"></iframe>
+<pre>Running family checks…</pre>
+<script type="module">
+const report = document.querySelector("pre");
+let passed = 0;
+const failures = [];
+const html = await (await fetch("../index.html")).text();
+async function exercise(frame) {
+  // Give the test its own store. No real family data or preferences change.
+  const store = new Map();
+  frame.store = {
+    getItem: k => store.get(k) ?? null,
+    setItem: (k,v) => store.set(k, v),
+    removeItem: k => store.delete(k)
+  };
+  const page = html.replaceAll('"assets/', '"../assets/').replaceAll('src="sample/', 'src="../sample/')
+    .replaceAll('data-video="sample/', 'data-video="../sample/')
+    .replace("<head>", '<head><script>Object.defineProperty(window,"localStorage",{value:window.frameElement.store})<\/script>');
+  const load = () => new Promise(resolve => {
+    frame.onload = resolve;
+    frame.srcdoc = page;
+  });
+  await load();
+  const $ = selector => frame.contentDocument.querySelector(selector);
+  const all = selector => [...frame.contentDocument.querySelectorAll(selector)];
+  function test(ok, text) {
+    if (ok) passed++;
+    else failures.push(frame.title + " · " + text);
+  }
+  const set = (input,value) => {
+    input.value = value;
+    input.dispatchEvent(new Event("input", {bubbles:true}));
+  };
+  const fields = name => all('.member [name="' + name + '"]');
+  const names = () => all('.filters button').map(b => b.textContent).join("|");
+  const open = () => $("#settings").click();
+  test(names() === "All memories|Violet|Rosie", "sample filters");
+  open();
+  set(fields("name")[0],"Temporary");
+  $("#cancelSettings").click();
+  test(names() === "All memories|Violet|Rosie", "cancel");
+  open();
+  set(fields("name")[0],"Max");
+  set(fields("name")[1],"Alex");
+  set(fields("age")[0],"0");
+  set(fields("gender")[0],"Boy");
+  set(fields("location")[0],"York");
+  set($("#familyPlace"),"Leeds");
+  $("#addMember").click();
+  set(fields("name")[2],"Jo");
+  set(fields("gender")[2],"Non-binary");
+  $("#editFilm").open = true;
+  set($("#filmPlace"),"Salt & Sea");
+  all("#inFilm input")[2].click();
+  all("#inFilm input")[0].click();
+  $("#save").click();
+  test(names() === "All memories|Max|Alex|Jo", "add and rename");
+  test($("h1").textContent === "Max, Alex & Jo", "personalised heading");
+  test($("#familyLabel").textContent.endsWith("Leeds"), "home");
+  test($("[data-featured] time").textContent.endsWith("Salt & Sea"), "memory location");
+  test($(".filters button:nth-child(2)").title === "Max · Age 0 · Boy · York", "age and gender");
+  $(".filters button:last-child").click();
+  test(all(".memory:not([hidden])").length === 1 && !$("[data-featured]").hidden, "new person filter");
+  $(".filters button:nth-child(2)").click();
+  $("#grid").click();
+  test($("[data-featured]").hidden, "remove one association");
+  await load();
+  test($("h1").textContent === "Max, Alex & Jo", "saved after reload");
+  open();
+  test(fields("gender")[2].value === "Non-binary", "custom gender");
+  test($(".settingsBody").scrollWidth <= $(".settingsBody").clientWidth, "form fits width");
+  const win = frame.contentWindow;
+  let downloaded;
+  win.URL.createObjectURL = blob => { downloaded = blob; return "blob:test"; };
+  win.HTMLAnchorElement.prototype.click = () => {};
+  $("#download").click();
+  const exported = JSON.parse(await downloaded.text());
+  test(exported.family.members.length === 3 && exported.family.members[0].age === 0, "export family");
+  test(exported.media === "sample/" && exported.memories.length === 27, "export keeps media and entire collection");
+  const film = exported.memories.find(m=>m.id === exported.featured);
+  test(film.people.join(",") === "person-2,person-3" && film.location === "Salt & Sea", "export tags");
+  test(!/violet|rosie/i.test(JSON.stringify(exported)), "renamed sample leaves no original names in the file");
+  all(".member .remove")[0].click();
+  all(".member .remove")[0].click();
+  test($(".member .remove").disabled, "at least one member");
+  set($("#familyTitle"),"A & B <stories>");
+  $("#save").click();
+  test($("h1").textContent === "A & B <stories>" && !$("h1 stories"), "safe title");
+  test(names() === "All memories|Jo" && $('[data-id="steps"]').dataset.people === "", "removed person leaves video intact");
+  open();
+  set($("#familyTitle"), "");
+  set(fields("age")[0], "-1");
+  $("#save").click();
+  test($("#familySettings").open && !fields("age")[0].validity.valid, "negative age rejected");
+  set(fields("age")[0], "");
+  for (const name of ["Oliver", "Amelia", "Mila", "Luca", "Noah", "Élodie", "Mei"]) {
+    $("#addMember").click();
+    set(fields("name").at(-1), name);
+  }
+  $("#save").click();
+  test(all(".filters button").length === 9 && $("h1").textContent.endsWith("Élodie & Mei"), "large family");
+  test($(".intro").scrollWidth <= $(".intro").clientWidth + 1, "large family fits width");
+  open();
+  $("#restore").click();
+  $("#save").click();
+  test(names() === "All memories|Violet|Rosie", "restore from file");
+  open();
+}
+for (const frame of document.querySelectorAll("iframe")) {
+  try { await exercise(frame); } catch (err) { failures.push(frame.title + " " + err.message + " " + err.stack); }
+}
+document.title = passed + " checks passed, " + failures.length + " failed";
+report.textContent = document.title + "\n" + failures.join("\n");
+</script>
+</html>

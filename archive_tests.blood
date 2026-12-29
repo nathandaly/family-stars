@@ -1,0 +1,131 @@
+namespace ld_arhives
+
+priv fn example() -> str {
+    r#"{"media":"media/","featured":"b","memories":[
+        {"id":"b","date":"2024-02-29","title":"Tea & <cake>","who":"both","seconds":83},
+        {"id":"a","date":"2024-02-28","title":"A walk","who":"rosie","seconds":9},
+        {"id":"c","date":"2025-10-01","title":"School","who":"violet","seconds":20}
+    ]}"#
+}
+
+test "sorts the timeline and renders a single stop per year" {
+    let page = render("<!--memories--><!--years-->", example())?
+    assert page.find("A walk")? < page.find("Tea &amp; &lt;cake&gt;")?
+    assert page.find("29 February 2024")? < page.find("1 October 2025")?
+    assert page.split("class=\"year\"").len() == 3
+    assert page.split("data-featured").len() == 2
+    assert page.contains("data-video=\"media/b.mp4\" data-featured")
+    assert page.contains("src=\"media/a.webp\"")
+    assert !page.contains("<cake>")
+}
+
+test "CDN paths use HTTPS and keep the same object keys" {
+    let input = example().replace("media/", "https://cdn.example.com/family/")
+    let page = render("<!--memories-->", input)?
+    assert page.contains("https://cdn.example.com/family/b.mp4")
+    assert page.contains("https://cdn.example.com/family/b.webp")
+    assert !valid_base("https:///")
+    assert !valid_base("http://cdn.example.com/")
+    assert !valid_base("../outside/")
+    assert !valid_base("//cdn.example.com/")
+    assert !valid_base("media/\"onclick=/")
+}
+
+test "invalid dates and ambiguous or unsafe keys abort the build" {
+    let data = example()
+    assert (try render("", data.replace("2024-02-29", "2023-02-29"))).is_err()
+    assert (try render("", data.replace("\"a\"", "\"b\""))).is_err()
+    assert (try render("", data.replace("\"b\"", "\"a/b\""))).is_err()
+    assert (try render("", data.replace("\"rosie\"", "\"other\""))).is_err()
+    assert (try render("", data.replace("83", "0"))).is_err()
+    assert (try render("", data.replace("featured\":\"b", "featured\":\"x"))).is_err()
+    assert (try render("", "{}")).is_err()
+}
+
+test "duration uses minutes and seconds or hours for longer recordings" {
+    assert duration(7) == "0:07"
+    assert duration(60) == "1:00"
+    assert duration(3599) == "59:59"
+    assert duration(3663) == "1:01:03"
+}
+
+test "busy Christmas keeps every film with adjacent days and sorts same day ids" {
+    let rows: Vec<Memory> = []
+    for i in 0..120 {
+        let date = if i == 0 { "2022-12-24" } else if i == 119 { "2022-12-27" } else { "2022-12-25" }
+        rows.push(Memory { id: "film-$i", date, title: "Present $i", who: "both", seconds: 30 })
+    }
+    let archive = Archive { media: "media/", featured: "film-75", memories: rows }
+    let page = render("<!--memories-->", std.json.encode(archive))?
+    let start = std.time.days_from_civil(std.time.parse_date("2022-12-24")?)
+    assert page.split("data-period=\"$start\"").len() == 121
+    assert page.split("data-featured").len() == 2
+    assert page.find("film-100.mp4")? < page.find("film-11.mp4")?
+    assert page.split(".mp4\"").len() == 121
+}
+
+test "periods handle quiet days, year boundaries and a week of daily videos" {
+    let first = std.time.days_from_civil(std.time.parse_date("2025-12-30")?)
+    let group = Period { start: first, last: first }
+    assert include_day(mut group, std.time.days_from_civil(std.time.parse_date("2026-01-01")?)) == first
+    assert include_day(mut group, first + 3) == first
+    assert include_day(mut group, first + 5) == first
+    assert include_day(mut group, first + 6) == first
+    assert include_day(mut group, first + 7) == first + 7
+    assert include_day(mut group, first + 10) == first + 10
+    assert include_day(mut group, first + 10) == first + 10
+}
+
+priv fn household() -> str {
+    r#"{"media":"media/","featured":"one",
+        "family":{"location":"Leeds","members":[
+            {"id":"max","name":"Max","gender":"Boy","age":0},
+            {"id":"jo","name":"Jo","age":8,"gender":"Non-binary","location":"York"},
+            {"id":"alex","name":"Alex"}
+        ]},
+        "memories":[
+            {"id":"one","date":"2024-07-04","title":"A trip","people":["max","alex"],"location":"Salt & Sea","seconds":23},
+            {"id":"two","date":"2024-07-04","title":"The view","people":[],"seconds":15}
+        ]}"#
+}
+
+test "family metadata, subsets and untagged videos are portable" {
+    let page = render("<!--title--><!--family--><!--memories-->", household())?
+    assert page.starts_with("Max, Jo &amp; Alex")
+    assert page.contains("Non-binary")
+    assert page.contains("Leeds")
+    assert page.contains("York")
+    assert page.contains("&quot;age&quot;:0")
+    assert page.contains("data-people=\"max alex\"")
+    assert page.contains("data-people=\"\"")
+    assert page.contains("data-location=\"Salt &amp; Sea\"")
+    assert !page.contains("Violet")
+    assert !page.contains("Rosie")
+}
+
+test "family text is escaped and a custom title overrides the names" {
+    let data = household().replace("\"location\":\"Leeds\"", r#""title":"A <B> & C","location":"Leeds""#)
+    assert render("<!--title-->", data)? == "A &lt;B&gt; &amp; C"
+    let html = render("<!--family-->", data.replace("Max", "<img>"))?
+    assert !html.contains("<img>")
+    let single = r#"{"media":"media/","featured":"one","family":{"members":[{"id":"j","name":"Jun"}]},"memories":[{"id":"one","title":"A walk","people":["j"],"date":"2025-06-01","seconds":6}]}"#
+    assert render("<!--title-->", single)? == "Jun"
+}
+
+test "bad family definitions and stale tags fail clearly" {
+    let input = household()
+    assert (try render("", input.replace("\"max\"", "\"all\""))).is_err()
+    assert (try render("", input.replace("\"max\"", "\"jo\""))).is_err()
+    assert (try render("", input.replace("Alex", " "))).is_err()
+    assert (try render("", input.replace("\"age\":8", "\"age\":-4"))).is_err()
+    assert (try render("", input.replace("\"max\",\"alex\"", "\"max\",\"max\""))).is_err()
+    assert (try render("", input.replace("\"max\",\"alex\"", "\"max\",\"unknown\""))).is_err()
+    assert (try render("", input.replace("\"people\":[]", "\"people\":[],\"who\":\"jo\""))).is_err()
+}
+
+test "old catalogues are still readable" {
+    let page = render("<!--title--><!--memories-->", example())?
+    assert page.starts_with("Violet &amp; Rosie")
+    assert page.contains("data-people=\"violet rosie\"")
+    assert page.contains("data-people=\"rosie\"")
+}

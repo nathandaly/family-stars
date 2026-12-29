@@ -1,0 +1,34 @@
+namespace ld_arhives
+
+// Only the sample collection is written to the tracked site. A family build
+// gets its own web root so it never needs to include the example films.
+pub fn main() -> u8 fails { std.sys.IoError, std.Malformed } {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        if args.len() > 1 {
+            std.sys.Stdio.eprintln("Usage: blood run [-- family.json]")
+            return 1
+        }
+        let sample = args.is_empty()
+        let source = if sample { "sample.json" } else { args[0].clone() }
+        let dest = if sample { "site" } else { "private" }
+        let data = std.sys.Fs.read_text(source)?
+        let template = std.sys.Fs.read_text("archive.html")?
+        let page = render(template, data) catch {
+            Invalid { reason } => {
+                std.sys.Stdio.eprintln("$source — $reason")
+                return 1
+            }
+        }
+        if !sample {
+            std.sys.Fs.make_dir_all("$dest/assets")?
+            for asset in ["sky.webp", "archive.css", "archive.js", "family.js", "galaxy.js", "orbit.svg"] {
+                let bytes = std.sys.Fs.read("site/assets/$asset")?
+                std.sys.Fs.write("$dest/assets/$asset", bytes)?
+            }
+        }
+        std.sys.write_text("$dest/index.html", page)?
+        std.sys.Stdio.write_out("Open $dest/index.html\n")?
+        0
+    }
+}

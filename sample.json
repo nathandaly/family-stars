@@ -1,0 +1,286 @@
+{
+  "media": "sample/",
+  "featured": "seaside",
+  "family": {
+    "members": [
+      {
+        "id": "person-1",
+        "name": "Violet"
+      },
+      {
+        "id": "person-2",
+        "name": "Rosie"
+      }
+    ]
+  },
+  "memories": [
+    {
+      "id": "sisters",
+      "title": "Hello, little sister",
+      "date": "2020-05-02",
+      "people": [
+        "person-1",
+        "person-2"
+      ],
+      "seconds": 10
+    },
+    {
+      "id": "steps",
+      "title": "First steps",
+      "date": "2021-06-19",
+      "people": [
+        "person-2"
+      ],
+      "seconds": 11
+    },
+    {
+      "id": "christmas",
+      "title": "Christmas Eve",
+      "date": "2022-12-24",
+      "people": [
+        "person-1",
+        "person-2"
+      ],
+      "seconds": 12
+    },
+    {
+      "id": "x01",
+      "title": "Down the stairs",
+      "date": "2022-12-25",
+      "people": [
+        "person-1",
+        "person-2"
+      ],
+      "seconds": 7
+    },
+    {
+      "id": "x02",
+      "title": "A bear in the stocking",
+      "date": "2022-12-25",
+      "people": [
+        "person-2"
+      ],
+      "seconds": 7
+    },
+    {
+      "id": "x03",
+      "title": "The big present",
+      "date": "2022-12-25",
+      "people": [
+        "person-1",
+        "person-2"
+      ],
+      "seconds": 7
+    },
+    {
+      "id": "x04",
+      "title": "Meeting Rudolph",
+      "date": "2022-12-25",
+      "people": [
+        "person-1"
+      ],
+      "seconds": 7
+    },
+    {
+      "id": "x05",
+      "title": "Icing the gingerbread",
+      "date": "2022-12-25",
+      "people": [
+        "person-1",
+        "person-2"
+      ],
+      "seconds": 7
+    },
+    {
+      "id": "x06",
+      "title": "Queen of the crackers",
+      "date": "2022-12-25",
+      "people": [
+        "person-2"
+      ],
+      "seconds": 7
+    },
+    {
+      "id": "x07",
+      "title": "All aboard",
+      "date": "2022-12-25",
+      "people": [
+        "person-1",
+        "person-2"
+      ],
+      "seconds": 7
+    },
+    {
+      "id": "x08",
+      "title": "Extra marshmallows",
+      "date": "2022-12-25",
+      "people": [
+        "person-1",
+        "person-2"
+      ],
+      "seconds": 7
+    },
+    {
+      "id": "x09",
+      "title": "One more story",
+      "date": "2022-12-25",
+      "people": [
+        "person-1",
+        "person-2"
+      ],
+      "seconds": 7
+    },
+    {
+      "id": "birthday",
+      "title": "Birthday wishes",
+      "date": "2023-05-02",
+      "people": [
+        "person-2"
+      ],
+      "seconds": 10
+    },
+    {
+      "id": "bay01",
+      "title": "Through the dunes",
+      "date": "2023-08-11",
+      "people": [
+        "person-1",
+        "person-2"
+      ],
+      "location": "Cornwall",
+      "seconds": 7
+    },
+    {
+      "id": "bay02",
+      "title": "Look what I found",
+      "date": "2023-08-11",
+      "people": [
+        "person-2"
+      ],
+      "location": "Cornwall",
+      "seconds": 7
+    },
+    {
+      "id": "bay03",
+      "title": "A pocketful of shells",
+      "date": "2023-08-11",
+      "people": [
+        "person-2"
+      ],
+      "location": "Cornwall",
+      "seconds": 7
+    },
+    {
+      "id": "bay04",
+      "title": "Up in the breeze",
+      "date": "2023-08-12",
+      "people": [
+        "person-1"
+      ],
+      "location": "Cornwall",
+      "seconds": 7
+    },
+    {
+      "id": "bay05",
+      "title": "Two scoops",
+      "date": "2023-08-12",
+      "people": [
+        "person-1",
+        "person-2"
+      ],
+      "location": "Cornwall",
+      "seconds": 7
+    },
+    {
+      "id": "bay06",
+      "title": "Ice cream nose",
+      "date": "2023-08-12",
+      "people": [
+        "person-1"
+      ],
+      "location": "Cornwall",
+      "seconds": 7
+    },
+    {
+      "id": "seaside",
+      "title": "A day by the sea",
+      "date": "2023-08-12",
+      "people": [
+        "person-1",
+        "person-2"
+      ],
+      "location": "Cornwall",
+      "seconds": 12
+    },
+    {
+      "id": "bay07",
+      "title": "Architects at work",
+      "date": "2023-08-13",
+      "people": [
+        "person-1",
+        "person-2"
+      ],
+      "location": "Cornwall",
+      "seconds": 7
+    },
+    {
+      "id": "bay08",
+      "title": "The castle flag",
+      "date": "2023-08-13",
+      "people": [
+        "person-1",
+        "person-2"
+      ],
+      "location": "Cornwall",
+      "seconds": 7
+    },
+    {
+      "id": "bay09",
+      "title": "Last light",
+      "date": "2023-08-13",
+      "people": [
+        "person-1",
+        "person-2"
+      ],
+      "location": "Cornwall",
+      "seconds": 7
+    },
+    {
+      "id": "autumn",
+      "title": "Autumn walks",
+      "date": "2023-10-21",
+      "people": [
+        "person-1"
+      ],
+      "seconds": 11
+    },
+    {
+      "id": "wish",
+      "title": "Dandelion wishes",
+      "date": "2024-04-28",
+      "people": [
+        "person-2"
+      ],
+      "seconds": 10
+    },
+    {
+      "id": "bike",
+      "title": "Off she goes",
+      "date": "2025-07-06",
+      "people": [
+        "person-1"
+      ],
+      "seconds": 11
+    },
+    {
+      "id": "snow",
+      "title": "Snow day",
+      "date": "2026-01-10",
+      "people": [
+        "person-1",
+        "person-2"
+      ],
+      "seconds": 12
+    }
+  ]
+}

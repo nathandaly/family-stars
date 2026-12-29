@@ -1,0 +1,5 @@
+Package {
+    name: "ld_arhives"
+    version: "0.1.0"
+    entry: "ld_arhives.main"
+}

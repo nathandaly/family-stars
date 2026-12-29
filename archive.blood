@@ -1,0 +1,221 @@
+namespace ld_arhives
+
+@derive(std.Json)
+priv struct Member {
+    id: str,
+    name: str,
+    age: Option<u64> = .None,
+    gender: str = "",
+    location: str = "",
+}
+
+@derive(std.Json)
+priv struct Family {
+    title: str = "",
+    location: str = "",
+    members: Vec<Member>,
+}
+
+@derive(std.Json)
+priv struct Memory {
+    id: str,
+    date: str,
+    title: str,
+    // Old catalogues used one "who" value or "both".
+    who: str = "",
+    people: Option<Vec<str>> = .None,
+    location: str = "",
+    seconds: u64,
+}
+
+@derive(std.Json)
+priv struct Archive {
+    family: Option<Family> = .None,
+    media: str,
+    featured: str,
+    memories: Vec<Memory>,
+}
+
+priv struct Invalid { reason: str }
+
+priv fn legacy_family() -> Family {
+    Family { members: [
+        Member { id: "violet", name: "Violet" },
+        Member { id: "rosie", name: "Rosie" }
+    ] }
+}
+
+priv fn valid_id(id: str) -> bool {
+    if id.is_empty() { return false }
+    for c in id.chars() {
+        let letter = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')
+        if !letter && !(c >= '0' && c <= '9') && c != '-' && c != '_' {
+            return false
+        }
+    }
+    true
+}
+
+priv fn valid_base(base: str) -> bool {
+    if !base.ends_with("/") { return false }
+    let path = if base.starts_with("https://") {
+        let relative = base[8..base.len()].clone()
+        if relative.starts_with("/") { return false }
+        relative
+    } else {
+        if base.starts_with("/") { return false }
+        base.clone()
+    }
+    let parts = path.split("/")
+    for part in parts {
+        if part == ".." || part == "." { return false }
+        if !part.is_empty() && !valid_id(part.replace(".", "-")) { return false }
+    }
+    true
+}
+
+priv fn escape(text: str) -> str {
+    text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;")
+}
+
+priv fn pair(n: u64) -> str {
+    if n < 10 { "0$n" } else { "$n" }
+}
+
+priv fn duration(s: u64) -> str {
+    let tail = pair(s % 60)
+    if s < 3600 { "${s / 60}:$tail" } else { "${s / 3600}:${pair(s / 60 % 60)}:$tail" }
+}
+
+// One quiet day is allowed in an outing. Cap the span at a week so a run
+// of daily recordings cannot turn an entire year into one timeline stop.
+@derive(Copy)
+priv struct Period {
+    start: i64,
+    last: i64,
+}
+
+priv fn include_day(mut period: Period, day: i64) -> i64 {
+    if day - period.last > 2 || day - period.start >= 7 {
+        period.start = day
+    }
+    period.last = day
+    period.start
+}
+
+priv fn people_for(item: Memory, members: Vec<Member>) -> str fails { Invalid } {
+    if item.people.is_some() && !item.who.is_empty() {
+        fail Invalid { reason: "Use either people or who for ${item.id}." }
+    }
+    let people: Vec<str> = []
+    if item.people is .Some(selected) {
+        people = selected.clone()
+    } else if item.who == "both" {
+        for member in members { people.push(member.id.clone()) }
+    } else {
+        people.push(item.who.clone())
+    }
+    let seen = Set.new<str>()
+    for id in people {
+        let found = false
+        for member in members {
+            if member.id == id { found = true }
+        }
+        if !found || !seen.insert(id.clone()) {
+            fail Invalid { reason: "Unknown or repeated person in ${item.id}. Check people against family.members." }
+        }
+    }
+    std.text.join(people, " ")
+}
+
+priv fn family_heading(family: Family) -> str fails { Invalid } {
+    if family.members.is_empty() {
+        fail Invalid { reason: "Add at least one person to family.members." }
+    }
+    let names: Vec<str> = []
+    let ids = Set.new<str>()
+    for member in family.members {
+        if !valid_id(member.id) || member.id == "all" || !ids.insert(member.id.clone()) {
+            fail Invalid { reason: "Give each person a unique id using letters, digits, - or _. The id all is reserved." }
+        }
+        let name = member.name.trim()
+        if name.is_empty() {
+            fail Invalid { reason: "Add a name for ${member.id}." }
+        }
+        names.push(name)
+    }
+    let title = family.title.trim()
+    if !title.is_empty() { return title }
+    if names.len() == 1 { return names[0].clone() }
+    let last = names.pop() ?? ""
+    "${std.text.join(names, ", ")} & $last"
+}
+
+priv fn card(item: Memory, date: std.time.Date, period: i64, media: str, selected: bool, people: str) -> str {
+    let title = escape(item.title.trim())
+    let src = "$media${item.id}"
+    let day: u8 = date.day
+    let when = "$day ${std.time.month_long(date.month)} ${date.year}"
+    let current = if selected { " data-featured" } else { "" }
+    let loading = if selected { "fetchpriority=\"high\"" } else { "loading=\"lazy\"" }
+    let place = escape(item.location.trim())
+    let html = "<article class=\"memory\" data-id=\"${item.id}\" data-people=\"$people\" data-location=\"$place\" data-seconds=\"${item.seconds}\" data-year=\"${date.year}\" data-period=\"$period\" data-video=\"$src.mp4\"$current>\n"
+    html.push("  <button class=\"preview\" aria-label=\"Play $title, $when\">\n")
+    html.push("    <img src=\"$src.webp\" alt=\"\" draggable=\"false\" $loading>\n")
+    html.push("    <span class=\"play\"><svg aria-hidden=\"true\"><use href=\"#play\"/></svg></span>\n")
+    html.push("    <span class=\"caption\"><span class=\"title\">$title</span><time datetime=\"${item.date}\">$when</time></span>\n")
+    html.push("    <span class=\"duration\">${duration(item.seconds)}</span>\n")
+    html.push("  </button>\n")
+    html.push("  <button class=\"heart\" aria-label=\"Favourite $title\" aria-pressed=\"false\"><svg aria-hidden=\"true\"><use href=\"#heart\"/></svg></button>\n")
+    html.push("</article>\n")
+    html
+}
+
+// ISO dates sort chronologically. An ID also makes equal-date ordering
+// deterministic and keeps favourites stable if a title is edited.
+priv fn render(template: str, data: str) -> str fails { Invalid } {
+    let archive = std.json.decode<Archive>(data) catch {
+        std.json.Bad { .. } => fail Invalid { reason: "Check the JSON format and fields against sample.json." }
+    }
+    if !valid_base(archive.media) {
+        fail Invalid { reason: "Use a relative media folder or an HTTPS URL ending in /." }
+    }
+    let family = archive.family ?? legacy_family()
+    let heading = escape(family_heading(family)?)
+    archive.memories.sort_by { a, b =>
+        if a.date == b.date { std.text.cmp(a.id, b.id) } else { std.text.cmp(a.date, b.date) }
+    }
+    let ids = Set.new<str>()
+    let years = Set.new<i32>()
+    let cards = ""
+    let markers = ""
+    let period: Option<Period> = .None
+    for item in archive.memories {
+        if !valid_id(item.id) || !ids.insert(item.id.clone()) {
+            fail Invalid { reason: "Each id must be unique and use only letters, digits, - or _." }
+        }
+        if item.title.trim().is_empty() || item.seconds == 0 {
+            fail Invalid { reason: "Missing title or duration for ${item.id}." }
+        }
+        let people = people_for(item, family.members)?
+        let date = std.time.parse_date(item.date) catch {
+            std.Malformed { .. } => fail Invalid { reason: "Invalid date for ${item.id}. Use YYYY-MM-DD." }
+        }
+        if years.insert(date.year) {
+            markers.push("<button class=\"year\" data-year=\"${date.year}\"><span>${date.year}</span></button>\n")
+        }
+        let day = std.time.days_from_civil(date)
+        let group = period ?? Period { start: day, last: day }
+        let start = include_day(mut group, day)
+        period = .Some(group)
+        cards.push(card(item, date, start, archive.media, item.id == archive.featured, people))
+    }
+    if !ids.contains(archive.featured) {
+        fail Invalid { reason: "Set featured to the id of an existing memory." }
+    }
+    template.replace("<!--family-->", escape(std.json.encode(family)))
+        .replace("<!--media-->", archive.media)
+        .replace("<!--title-->", heading)
+        .replace("<!--years-->", markers)
+        .replace("<!--memories-->", cards)
+}

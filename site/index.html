@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100b21">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Violet &amp; Rosie · Little Orbits</title>
+  <link rel="icon" href="assets/orbit.svg">
+  <link rel="stylesheet" href="assets/archive.css">
+  <script defer src="assets/galaxy.js"></script>
+  <script defer src="assets/family.js"></script>
+  <script defer src="assets/archive.js"></script>
+</head>
+<body data-family="{&quot;title&quot;:&quot;&quot;,&quot;location&quot;:&quot;&quot;,&quot;members&quot;:[{&quot;id&quot;:&quot;person-1&quot;,&quot;name&quot;:&quot;Violet&quot;,&quot;age&quot;:null,&quot;gender&quot;:&quot;&quot;,&quot;location&quot;:&quot;&quot;},{&quot;id&quot;:&quot;person-2&quot;,&quot;name&quot;:&quot;Rosie&quot;,&quot;age&quot;:null,&quot;gender&quot;:&quot;&quot;,&quot;location&quot;:&quot;&quot;}]}" data-media="sample/">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M20.4 5.5a5.4 5.4 0 0 0-7.7 0l-.7.8-.7-.8a5.4 5.4 0 0 0-7.7 7.7L12 21l8.4-7.8a5.45 5.45 0 0 0 0-7.7Z"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.9c0-1.52 1.46-2.36 2.77-1.59l12 7.1a1.84 1.84 0 0 1 0 3.18l-12 7.1C7.46 21.46 6 20.62 6 19.1Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+    <symbol id="tune" viewBox="0 0 24 24"><path d="M3 6h3m5 0h10M3 12h10m5 0h3M3 18h5m5 0h8"/><circle cx="8.5" cy="6" r="2.3"/><circle cx="15.5" cy="12" r="2.3"/><circle cx="10.5" cy="18" r="2.3"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 0C13.7 9.4 14.5 10.4 24 12 14.5 13.6 13.7 14.6 12 24 10.3 14.6 9.5 13.6 0 12 9.5 10.4 10.3 9.4 12 0"/></symbol>
+    <symbol id="cluster" viewBox="0 0 26 24">
+      <use href="#spark" x="0" y="6" width="17" height="17"/>
+      <use href="#spark" x="12" y="0" width="13" height="13"/>
+      <use href="#spark" x="17" y="15" width="7" height="7"/>
+    </symbol>
+  </svg>
+  <div id="sky" aria-hidden="true"></div>
+  <header>
+    <div class="brand"><img src="assets/orbit.svg" alt="">Little Orbits</div>
+    <nav aria-label="Video collection">
+      <button class="glass" id="favourites" aria-pressed="false" aria-label="Favourites" title="Favourites">
+        <svg aria-hidden="true"><use href="#heart"/></svg><span>Favourites</span>
+      </button>
+      <button class="glass round" id="grid" aria-label="Grid view" aria-pressed="false" title="Grid view">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.7"/><rect x="14" y="3" width="7" height="7" rx="1.7"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.7"/><rect x="14" y="14" width="7" height="7" rx="1.7"/>
+        </svg>
+      </button>
+      <button class="glass round" id="settings" aria-label="Family settings" title="Family settings" aria-haspopup="dialog">
+        <svg aria-hidden="true"><use href="#tune"/></svg>
+      </button>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div class="eyebrow"><svg aria-hidden="true"><use href="#spark"/></svg><span id="familyLabel">Our family archive</span><svg aria-hidden="true"><use href="#spark"/></svg></div>
+      <h1>Violet &amp; Rosie</h1>
+      <div class="filters" role="group" aria-label="Show memories of">
+        <button class="glass" data-person="all" aria-pressed="true">All memories</button>
+      </div>
+    </div>
+    <section id="reel" aria-label="Video memories">
+      <article class="memory" data-id="sisters" data-people="person-1 person-2" data-location="" data-seconds="10" data-year="2020" data-period="18384" data-video="sample/sisters.mp4">
+  <button class="preview" aria-label="Play Hello, little sister, 2 May 2020">
+    <img src="sample/sisters.webp" alt="" draggable="false" loading="lazy">
+    <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+    <span class="caption"><span class="title">Hello, little sister</span><time datetime="2020-05-02">2 May 2020</time></span>
+    <span class="duration">0:10</span>
+  </button>
+  <button class="heart" aria-label="Favourite Hello, little sister" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article class="memory" data-id="steps" data-people="person-2" data-location="" data-seconds="11" data-year="2021" data-period="18797" data-video="sample/steps.mp4">
+  <button class="preview" aria-label="Play First steps, 19 June 2021">
+    <img src="sample/steps.webp" alt="" draggable="false" loading="lazy">
+    <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+    <span class="caption"><span class="title">First steps</span><time datetime="2021-06-19">19 June 2021</time></span>
+    <span class="duration">0:11</span>
+  </button>
+  <button class="heart" aria-label="Favourite First steps" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article class="memory" data-id="christmas" data-people="person-1 person-2" data-location="" data-seconds="12" data-year="2022" data-period="19350" data-video="sample/christmas.mp4">
+  <button class="preview" aria-label="Play Christmas Eve, 24 December 2022">
+    <img src="sample/christmas.webp" alt="" draggable="false" loading="lazy">
+    <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+    <span class="caption"><span class="title">Christmas Eve</span><time datetime="2022-12-24">24 December 2022</time></span>
+    <span class="duration">0:12</span>
+  </button>
+  <button class="heart" aria-label="Favourite Christmas Eve" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article class="memory" data-id="x01" data-people="person-1 person-2" data-location="" data-seconds="7" data-year="2022" data-period="19350" data-video="sample/x01.mp4">
+  <button class="preview" aria-label="Play Down the stairs, 25 December 2022">
+    <img src="sample/x01.webp" alt="" draggable="false" loading="lazy">
+    <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+    <span class="caption"><span class="title">Down the stairs</span><time datetime="2022-12-25">25 December 2022</time></span>
+    <span class="duration">0:07</span>
+  </button>
+  <button class="heart" aria-label="Favourite Down the stairs" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article class="memory" data-id="x02" data-people="person-2" data-location="" data-seconds="7" data-year="2022" data-period="19350" data-video="sample/x02.mp4">
+  <button class="preview" aria-label="Play A bear in the stocking, 25 December 2022">
+    <img src="sample/x02.webp" alt="" draggable="false" loading="lazy">
+    <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+    <span class="caption"><span class="title">A bear in the stocking</span><time datetime="2022-12-25">25 December 2022</time></span>
+    <span class="duration">0:07</span>
+  </button>
+  <button class="heart" aria-label="Favourite A bear in the stocking" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article class="memory" data-id="x03" data-people="person-1 person-2" data-location="" data-seconds="7" data-year="2022" data-period="19350" data-video="sample/x03.mp4">
+  <button class="preview" aria-label="Play The big present, 25 December 2022">
+    <img src="sample/x03.webp" alt="" draggable="false" loading="lazy">
+    <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+    <span class="caption"><span class="title">The big present</span><time datetime="2022-12-25">25 December 2022</time></span>
+    <span class="duration">0:07</span>
+  </button>
+  <button class="heart" aria-label="Favourite The big present" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article class="memory" data-id="x04" data-people="person-1" data-location="" data-seconds="7" data-year="2022" data-period="19350" data-video="sample/x04.mp4">
+  <button class="preview" aria-label="Play Meeting Rudolph, 25 December 2022">
+    <img src="sample/x04.webp" alt="" draggable="false" loading="lazy">
+    <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+    <span class="caption"><span class="title">Meeting Rudolph</span><time datetime="2022-12-25">25 December 2022</time></span>
+    <span class="duration">0:07</span>
+  </button>
+  <button class="heart" aria-label="Favourite Meeting Rudolph" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article class="memory" data-id="x05" data-people="person-1 person-2" data-location="" data-seconds="7" data-year="2022" data-period="19350" data-video="sample/x05.mp4">
+  <button class="preview" aria-label="Play Icing the gingerbread, 25 December 2022">
+    <img src="sample/x05.webp" alt="" draggable="false" loading="lazy">
+    <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+    <span class="caption"><span class="title">Icing the gingerbread</span><time datetime="2022-12-25">25 December 2022</time></span>
+    <span class="duration">0:07</span>
+  </button>
+  <button class="heart" aria-label="Favourite Icing the gingerbread" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article class="memory" data-id="x06" data-people="person-2" data-location="" data-seconds="7" data-year="2022" data-period="19350" data-video="sample/x06.mp4">
+  <button class="preview" aria-label="Play Queen of the crackers, 25 December 2022">
+    <img src="sample/x06.webp" alt="" draggable="false" loading="lazy">
+    <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+    <span class="caption"><span class="title">Queen of the crackers</span><time datetime="2022-12-25">25 December 2022</time></span>
+    <span class="duration">0:07</span>
+  </button>
+  <button class="heart" aria-label="Favourite Queen of the crackers" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article class="memory" data-id="x07" data-people="person-1 person-2" data-location="" data-seconds="7" data-year="2022" data-period="19350" data-video="sample/x07.mp4">
+  <button class="preview" aria-label="Play All aboard, 25 December 2022">
+    <img src="sample/x07.webp" alt="" draggable="false" loading="lazy">
+    <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+    <span class="caption"><span class="title">All aboard</span><time datetime="2022-12-25">25 December 2022</time></span>
+    <span class="duration">0:07</span>
+  </button>
+  <button class="heart" aria-label="Favourite All aboard" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article class="memory" data-id="x08" data-people="person-1 person-2" data-location="" data-seconds="7" data-year="2022" data-period="19350" data-video="sample/x08.mp4">
+  <button class="preview" aria-label="Play Extra marshmallows, 25 December 2022">
+    <img src="sample/x08.webp" alt="" draggable="false" loading="lazy">
+    <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+    <span class="caption"><span class="title">Extra marshmallows</span><time datetime="2022-12-25">25 December 2022</time></span>
+    <span class="duration">0:07</span>
+  </button>
+  <button class="heart" aria-label="Favourite Extra marshmallows" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article class="memory" data-id="x09" data-people="person-1 person-2" data-location="" data-seconds="7" data-year="2022" data-period="19350" data-video="sample/x09.mp4">
+  <button class="preview" aria-label="Play One more story, 25 December 2022">
+    <img src="sample/x09.webp" alt="" draggable="false" loading="lazy">
+    <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+    <span class="caption"><span class="title">One more story</span><time datetime="2022-12-25">25 December 2022</time></span>
+    <span class="duration">0:07</span>
+  </button>
+  <button class="heart" aria-label="Favourite One more story" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article class="memory" data-id="birthday" data-people="person-2" data-location="" data-seconds="10" data-year="2023" data-period="19479" data-video="sample/birthday.mp4">
+  <button class="preview" aria-label="Play Birthday wishes, 2 May 2023">
+    <img src="sample/birthday.webp" alt="" draggable="false" loading="lazy">
+    <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+    <span class="caption"><span class="title">Birthday wishes</span><time datetime="2023-05-02">2 May 2023</time></span>
+    <span class="duration">0:10</span>
+  </button>
+  <button class="heart" aria-label="Favourite Birthday wishes" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article class="memory" data-id="bay01" data-people="person-1 person-2" data-location="Cornwall" data-seconds="7" data-year="2023" data-period="19580" data-video="sample/bay01.mp4">
+  <button class="preview" aria-label="Play Through the dunes, 11 August 2023">
+    <img src="sample/bay01.webp" alt="" draggable="false" loading="lazy">
+    <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+    <span class="caption"><span class="title">Through the dunes</span><time datetime="2023-08-11">11 August 2023</time></span>
+    <span class="duration">0:07</span>
+  </button>
+  <button class="heart" aria-label="Favourite Through the dunes" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article class="memory" data-id="bay02" data-people="person-2" data-location="Cornwall" data-seconds="7" data-year="2023" data-period="19580" data-video="sample/bay02.mp4">
+  <button class="preview" aria-label="Play Look what I found, 11 August 2023">
+    <img src="sample/bay02.webp" alt="" draggable="false" loading="lazy">
+    <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+    <span class="caption"><span class="title">Look what I found</span><time datetime="2023-08-11">11 August 2023</time></span>
+    <span class="duration">0:07</span>
+  </button>
+  <button class="heart" aria-label="Favourite Look what I found" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article class="memory" data-id="bay03" data-people="person-2" data-location="Cornwall" data-seconds="7" data-year="2023" data-period="19580" data-video="sample/bay03.mp4">
+  <button class="preview" aria-label="Play A pocketful of shells, 11 August 2023">
+    <img src="sample/bay03.webp" alt="" draggable="false" loading="lazy">
+    <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+    <span class="caption"><span class="title">A pocketful of shells</span><time datetime="2023-08-11">11 August 2023</time></span>
+    <span class="duration">0:07</span>
+  </button>
+  <button class="heart" aria-label="Favourite A pocketful of shells" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article class="memory" data-id="bay04" data-people="person-1" data-location="Cornwall" data-seconds="7" data-year="2023" data-period="19580" data-video="sample/bay04.mp4">
+  <button class="preview" aria-label="Play Up in the breeze, 12 August 2023">
+    <img src="sample/bay04.webp" alt="" draggable="false" loading="lazy">
+    <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+    <span class="caption"><span class="title">Up in the breeze</span><time datetime="2023-08-12">12 August 2023</time></span>
+    <span class="duration">0:07</span>
+  </button>
+  <button class="heart" aria-label="Favourite Up in the breeze" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article class="memory" data-id="bay05" data-people="person-1 person-2" data-location="Cornwall" data-seconds="7" data-year="2023" data-period="19580" data-video="sample/bay05.mp4">
+  <button class="preview" aria-label="Play Two scoops, 12 August 2023">
+    <img src="sample/bay05.webp" alt="" draggable="false" loading="lazy">
+    <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+    <span class="caption"><span class="title">Two scoops</span><time datetime="2023-08-12">12 August 2023</time></span>
+    <span class="duration">0:07</span>
+  </button>
+  <button class="heart" aria-label="Favourite Two scoops" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article class="memory" data-id="bay06" data-people="person-1" data-location="Cornwall" data-seconds="7" data-year="2023" data-period="19580" data-video="sample/bay06.mp4">
+  <button class="preview" aria-label="Play Ice cream nose, 12 August 2023">
+    <img src="sample/bay06.webp" alt="" draggable="false" loading="lazy">
+    <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+    <span class="caption"><span class="title">Ice cream nose</span><time datetime="2023-08-12">12 August 2023</time></span>
+    <span class="duration">0:07</span>
+  </button>
+  <button class="heart" aria-label="Favourite Ice cream nose" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article class="memory" data-id="seaside" data-people="person-1 person-2" data-location="Cornwall" data-seconds="12" data-year="2023" data-period="19580" data-video="sample/seaside.mp4" data-featured>
+  <button class="preview" aria-label="Play A day by the sea, 12 August 2023">
+    <img src="sample/seaside.webp" alt="" draggable="false" fetchpriority="high">
+    <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+    <span class="caption"><span class="title">A day by the sea</span><time datetime="2023-08-12">12 August 2023</time></span>
+    <span class="duration">0:12</span>
+  </button>
+  <button class="heart" aria-label="Favourite A day by the sea" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article class="memory" data-id="bay07" data-people="person-1 person-2" data-location="Cornwall" data-seconds="7" data-year="2023" data-period="19580" data-video="sample/bay07.mp4">
+  <button class="preview" aria-label="Play Architects at work, 13 August 2023">
+    <img src="sample/bay07.webp" alt="" draggable="false" loading="lazy">
+    <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+    <span class="caption"><span class="title">Architects at work</span><time datetime="2023-08-13">13 August 2023</time></span>
+    <span class="duration">0:07</span>
+  </button>
+  <button class="heart" aria-label="Favourite Architects at work" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article class="memory" data-id="bay08" data-people="person-1 person-2" data-location="Cornwall" data-seconds="7" data-year="2023" data-period="19580" data-video="sample/bay08.mp4">
+  <button class="preview" aria-label="Play The castle flag, 13 August 2023">
+    <img src="sample/bay08.webp" alt="" draggable="false" loading="lazy">
+    <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+    <span class="caption"><span class="title">The castle flag</span><time datetime="2023-08-13">13 August 2023</time></span>
+    <span class="duration">0:07</span>
+  </button>
+  <button class="heart" aria-label="Favourite The castle flag" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article class="memory" data-id="bay09" data-people="person-1 person-2" data-location="Cornwall" data-seconds="7" data-year="2023" data-period="19580" data-video="sample/bay09.mp4">
+  <button class="preview" aria-label="Play Last light, 13 August 2023">
+    <img src="sample/bay09.webp" alt="" draggable="false" loading="lazy">
+    <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+    <span class="caption"><span class="title">Last light</span><time datetime="2023-08-13">13 August 2023</time></span>
+    <span class="duration">0:07</span>
+  </button>
+  <button class="heart" aria-label="Favourite Last light" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article class="memory" data-id="autumn" data-people="person-1" data-location="" data-seconds="11" data-year="2023" data-period="19651" data-video="sample/autumn.mp4">
+  <button class="preview" aria-label="Play Autumn walks, 21 October 2023">
+    <img src="sample/autumn.webp" alt="" draggable="false" loading="lazy">
+    <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+    <span class="caption"><span class="title">Autumn walks</span><time datetime="2023-10-21">21 October 2023</time></span>
+    <span class="duration">0:11</span>
+  </button>
+  <button class="heart" aria-label="Favourite Autumn walks" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article class="memory" data-id="wish" data-people="person-2" data-location="" data-seconds="10" data-year="2024" data-period="19841" data-video="sample/wish.mp4">
+  <button class="preview" aria-label="Play Dandelion wishes, 28 April 2024">
+    <img src="sample/wish.webp" alt="" draggable="false" loading="lazy">
+    <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+    <span class="caption"><span class="title">Dandelion wishes</span><time datetime="2024-04-28">28 April 2024</time></span>
+    <span class="duration">0:10</span>
+  </button>
+  <button class="heart" aria-label="Favourite Dandelion wishes" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article class="memory" data-id="bike" data-people="person-1" data-location="" data-seconds="11" data-year="2025" data-period="20275" data-video="sample/bike.mp4">
+  <button class="preview" aria-label="Play Off she goes, 6 July 2025">
+    <img src="sample/bike.webp" alt="" draggable="false" loading="lazy">
+    <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+    <span class="caption"><span class="title">Off she goes</span><time datetime="2025-07-06">6 July 2025</time></span>
+    <span class="duration">0:11</span>
+  </button>
+  <button class="heart" aria-label="Favourite Off she goes" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article class="memory" data-id="snow" data-people="person-1 person-2" data-location="" data-seconds="12" data-year="2026" data-period="20463" data-video="sample/snow.mp4">
+  <button class="preview" aria-label="Play Snow day, 10 January 2026">
+    <img src="sample/snow.webp" alt="" draggable="false" loading="lazy">
+    <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+    <span class="caption"><span class="title">Snow day</span><time datetime="2026-01-10">10 January 2026</time></span>
+    <span class="duration">0:12</span>
+  </button>
+  <button class="heart" aria-label="Favourite Snow day" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+
+    </section>
+    <section id="empty" hidden>
+      <svg aria-hidden="true"><use href="#heart"/></svg>
+      <h2>No favourites here yet</h2>
+      <p>Tap the heart on a video to keep it here.</p>
+      <button class="glass" id="reset">View all memories</button>
+    </section>
+    <nav id="timeline" aria-label="Timeline">
+      <button class="glass round previous" aria-label="Previous memory"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <div id="rail">
+        <svg id="trail" preserveAspectRatio="none" viewBox="0 0 1000 60" aria-hidden="true">
+          <defs>
+            <linearGradient id="stream">
+              <stop stop-color="#af8bff" stop-opacity="0"/><stop offset=".1" stop-color="#b095ff"/>
+              <stop offset=".36" stop-color="#dda3ff"/><stop offset=".5" stop-color="#ffe5e7"/>
+              <stop offset=".64" stop-color="#ffa1d2"/><stop offset=".9" stop-color="#eba5f6"/>
+              <stop offset="1" stop-color="#e799ff" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path class="thread" id="upper"/>
+          <path class="thread" id="lower"/>
+          <path id="strand"/>
+          <use href="#strand" class="glow"/>
+          <g stroke="#fff5fa" stroke-width="2" opacity=".75">
+            <use href="#strand" y="-3" stroke-dasharray=".1 27 .1 6 .1 17 .1 34"/>
+            <use href="#strand" y="4" stroke-dasharray=".1 10 .1 25 .1 4 .1 43 .1 14"/>
+            <use href="#upper" stroke-dasharray=".1 21 .1 7 .1 42" opacity=".76"/>
+            <use href="#lower" stroke-dasharray=".1 45 .1 13 .1 9" opacity=".6"/>
+          </g>
+        </svg>
+        <div id="years"><button class="year" data-year="2020"><span>2020</span></button>
+<button class="year" data-year="2021"><span>2021</span></button>
+<button class="year" data-year="2022"><span>2022</span></button>
+<button class="year" data-year="2023"><span>2023</span></button>
+<button class="year" data-year="2024"><span>2024</span></button>
+<button class="year" data-year="2025"><span>2025</span></button>
+<button class="year" data-year="2026"><span>2026</span></button>
+</div>
+      </div>
+      <button class="glass round next" aria-label="Next memory"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </nav>
+    <p id="hint"><span class="mouse" aria-hidden="true"></span><span class="desktop">Scroll to explore</span><span class="touch">Swipe to explore</span></p>
+    <p class="sr" id="announcement" aria-live="polite" aria-atomic="true"></p>
+  </main>
+  <dialog id="familySettings" aria-labelledby="settingsHeading">
+    <form id="familyForm" autocomplete="off">
+      <div class="settingsHead">
+        <h2 id="settingsHeading">Family settings</h2>
+        <button type="button" id="cancelSettings" class="glass round" aria-label="Cancel changes"><svg aria-hidden="true"><use href="#close"/></svg></button>
+      </div>
+      <div class="settingsBody">
+        <div class="fieldPair">
+          <label>Archive title<input id="familyTitle" placeholder="Use family names"></label>
+          <label>Home location<input id="familyPlace" placeholder="Optional"></label>
+        </div>
+        <div class="sectionHead">
+          <h3>Family members</h3>
+          <button type="button" class="glass" id="addMember">+ Add person</button>
+        </div>
+        <div id="members"></div>
+        <details id="editFilm">
+          <summary>Edit a memory</summary>
+          <label>Choose a video<select id="filmChoice"></select></label>
+          <div class="fieldPair">
+            <label>Title<input id="filmTitle" required></label>
+            <label>Filmed in<input id="filmPlace" placeholder="Optional"></label>
+          </div>
+          <fieldset><legend>Who’s in this memory?</legend><div id="inFilm"></div></fieldset>
+        </details>
+        <p class="saveNote">Changes stay in this browser. Download a copy to rebuild your archive on another device. Anyone with the page or file can see the details you include.</p>
+        <p role="alert" id="saveError" hidden></p>
+      </div>
+      <div class="settingsActions">
+        <button type="button" id="restore">Reset to file</button>
+        <button type="button" id="download" class="glass">Download JSON</button>
+        <button type="submit" id="save" class="glass">Save changes</button>
+      </div>
+    </form>
+  </dialog>
+  <template id="memberFields">
+    <div class="member">
+      <label>Name<input name="name" required placeholder="Name"></label>
+      <label>Age<input name="age" type="number" min="0" step="1" inputmode="numeric" placeholder="–"></label>
+      <label>Gender<input name="gender" placeholder="Optional"></label>
+      <label>Location<input name="location" placeholder="Optional"></label>
+      <button type="button" class="remove" aria-label="Remove person"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+  </template>
+  <template id="exploreButton">
+    <button class="glass explore" aria-haspopup="dialog">
+      <svg aria-hidden="true"><use href="#cluster"/></svg>
+      <span></span><svg aria-hidden="true"><use href="#arrow"/></svg>
+    </button>
+  </template>
+  <dialog id="galaxy" aria-labelledby="periodTitle">
+    <button class="glass back" autofocus><svg aria-hidden="true"><use href="#arrow"/></svg>Timeline</button>
+    <div class="periodIntro">
+      <div class="eyebrow"><svg aria-hidden="true"><use href="#spark"/></svg><span id="periodCount"></span><svg aria-hidden="true"><use href="#spark"/></svg></div>
+      <h2 id="periodTitle"></h2>
+      <div id="days" role="group" aria-label="Choose a day"></div>
+    </div>
+    <div id="starField">
+      <canvas aria-hidden="true"></canvas>
+      <div id="constellation" role="group" aria-label="Memory stars"></div>
+    </div>
+    <nav id="starPages" aria-label="More stars" hidden>
+      <button class="glass round" aria-label="Previous set of stars"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <span></span>
+      <button class="glass round" aria-label="Next set of stars"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </nav>
+    <div class="starDock">
+      <button id="earlier" class="glass round" aria-label="Preview previous memory"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button class="preview" id="starPreview">
+        <img alt="" draggable="false">
+        <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+        <span class="caption"><span class="title"></span><time></time></span>
+        <span class="duration"></span>
+      </button>
+      <button id="later" class="glass round" aria-label="Preview next memory"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+    <p id="starHint"><span class="desktop">Hover to preview · Click a star to play</span><span class="touch">Tap a star to preview · Tap again to play</span></p>
+    <p class="sr" id="starStatus" aria-live="polite"></p>
+  </dialog>
+  <dialog id="player" aria-labelledby="nowPlaying">
+    <button class="glass round close" aria-label="Close video" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <video controls playsinline preload="none"></video>
+    <p class="error" role="alert" hidden>This video couldn’t load. Check your connection or archive access.</p>
+    <div class="playerBar">
+      <button class="glass round previous" aria-label="Previous video"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <div><h2 id="nowPlaying"></h2><p id="recorded"></p></div>
+      <button class="glass round next" aria-label="Next video"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>

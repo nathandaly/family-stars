@@ -1,0 +1,14 @@
+.blood/
+*.exe
+*.dll
+*.pdb
+*.lib
+*.exp
+*.o
+*.obj
+/ld_arhives
+/private/
+/family.json
+/.env
+*.pem
+*.key
